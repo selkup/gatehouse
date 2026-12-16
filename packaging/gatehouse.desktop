@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Gatehouse
+Comment=Personal password manager
+Exec=gatehouse
+Icon=gatehouse
+Categories=Utility;Security;
+Terminal=false

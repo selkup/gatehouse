@@ -1,0 +1,10 @@
+[package]
+name = "gatehouse-gui"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+arboard = "3.7.0"
+eframe = "0.38.0"
+gatehouse-core = { path = "../gatehouse-core" }
+zeroize = "1"
