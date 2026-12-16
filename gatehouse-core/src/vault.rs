@@ -1,17 +1,19 @@
-//! Encrypted vault file format (version 1).
+//! Encrypted vault file format (versions 1 and 2).
 //!
 //! ```text
 //! offset size  field
 //!  0      7    magic "GATEHSE"
-//!  7      1    format version (1)
+//!  7      1    format version: 1 = password only, 2 = password + key file
 //!  8     16    Argon2id salt
-//! 24      4    Argon2id memory cost, KiB (LE)
-//! 28      4    Argon2id iterations (LE)
-//! 32      4    Argon2id parallelism (LE)
-//! 36     24    XChaCha20-Poly1305 nonce
-//! 60      …    ciphertext + 16-byte tag (JSON payload)
+//! 24     4    Argon2id memory cost, KiB (LE)
+//! 28     4    Argon2id iterations (LE)
+//! 32     4    Argon2id parallelism (LE)
+//! 36    24    XChaCha20-Poly1305 nonce
+//! 60     …    ciphertext + 16-byte tag (JSON payload)
 //! ```
-//! The whole 60-byte header is authenticated as AAD.
+//! Both versions share this layout. In version 2 the key file's bytes are
+//! mixed into the key as the Argon2 secret, so the password alone is not
+//! enough. The whole 60-byte header is authenticated as AAD.
 
 use crate::model::Database;
 use argon2::{Algorithm, Argon2, Params, Version};

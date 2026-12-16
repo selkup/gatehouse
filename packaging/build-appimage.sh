@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Builds dist/Gatehouse-x86_64.AppImage. Needs `appimagetool` in PATH.
+# Builds dist/Gatehouse-x86_64.AppImage, or the file given as the first
+# argument. Needs `appimagetool` in PATH.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -18,6 +19,7 @@ exec "$HERE/usr/bin/gatehouse" "$@"
 RUN
 chmod +x "$APPDIR/AppRun"
 
-mkdir -p dist
-ARCH=x86_64 appimagetool "$APPDIR" dist/Gatehouse-x86_64.AppImage
-echo "Built dist/Gatehouse-x86_64.AppImage"
+OUT="${1:-dist/Gatehouse-x86_64.AppImage}"
+mkdir -p "$(dirname "$OUT")"
+ARCH=x86_64 appimagetool "$APPDIR" "$OUT"
+echo "Built $OUT"
